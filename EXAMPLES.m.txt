@@ -1,0 +1,60 @@
+
+% Integral of f(x) = x^2 on [0, 2], n = 2
+% Trapezoidal rule vs Simpson's 1/3 rule
+
+f = @(x) x.^2;
+
+a = 0; b = 2; n = 2;
+h = (b - a) / n;
+exact = 8/3;
+
+x = a : h : b;        % nodes x0, x1, ..., xn
+fx = f(x);            % f at each node
+
+% Trapezoidal
+T = h/2 * (fx(1) + 2*sum(fx(2:end-1)) + fx(end));
+
+% Simpson 1/3
+S = fx(1) + fx(end);
+for i = 2:n
+    if mod(i-1, 2) == 1
+        S = S + 4*fx(i);
+    else
+        S = S + 2*fx(i);
+    end
+end
+S = h/3 * S;
+
+fprintf('h = %g\n', h);
+disp(['f(x) = ', num2str(fx)]);
+fprintf('Trapezoidal T2 = %.6f\n', T);
+fprintf('Simpson  S2   = %.6f\n', S);
+fprintf('exact         = %.6f\n', exact);
+fprintf('Trapezoidal error = %.6f\n', T - exact);
+fprintf('Simpson  error   = %.6f\n', S - exact);
+
+
+clear;
+
+% Integral of f(x) = e^x on [0, 1], n = 2
+% Composite trapezoidal rule
+
+f = @(x) exp(x);
+
+a = 0; b = 1; n = 2;
+h = (b - a) / n;
+exact = exp(1) - 1;
+
+x = a : h : b;        % nodes x0, x1, ..., xn
+fx = f(x);            % f at each node
+
+% Trapezoidal
+T = h/2 * (fx(1) + 2*sum(fx(2:end-1)) + fx(end));
+
+fprintf('h = %g\n', h);
+disp(['f(x) = ', num2str(fx)]);
+fprintf('T2 = %g/2 * [ %.5f + 2(%.5f) + %.5f ]\n', h, fx(1), fx(2), fx(end));
+fprintf('Trapezoidal T2 = %.6f\n', T);
+fprintf('exact         = %.6f\n', exact);
+fprintf('absolute error = %.6f\n', abs(T - exact));
+
